@@ -170,15 +170,44 @@ s’exécute sur le serveur.</li>
 
 
 
-<table><thead><tr><th>Demande</th><th>Ce que fait Claude</th></tr></thead><tbody><tr><td>« Rentre à la maison »</td><td><code dir="auto">/home</code> pour vous</td></tr><tr><td>« Monte sur le cheval blanc »</td><td>Cherche, approche, clic droit</td></tr><tr><td>« Une ferme dans cette grotte »</td><td>Relevé, questions, aperçu, construction</td></tr><tr><td>« Annule »</td><td>Restaure la zone d’avant</td></tr><tr><td>« Retiens : toits en ardoise »</td><td>Ajoute une leçon</td></tr></tbody></table>
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Demande</th><th>Ce que fait Claude</th></tr></thead><tbody><tr><td>« Rentre à la maison »</td><td><code dir="auto">/home</code> pour vous</td></tr><tr><td>« Monte sur le cheval blanc »</td><td>Cherche, approche, clic droit</td></tr><tr><td>« Ouvre la porte », « descends »</td><td>Clic droit sur le bloc, descente de monture</td></tr><tr><td>« Prends une torche en main »</td><td>Met l’objet en main (mode créatif)</td></tr><tr><td>« Une ferme dans cette grotte »</td><td>Relevé, questions, aperçu, construction</td></tr><tr><td>« Annule »</td><td>Restaure la zone d’avant</td></tr><tr><td>« Retiens : toits en ardoise »</td><td>Ajoute une leçon</td></tr></tbody></table>
+<p>Les petites demandes s’enchaînent directement, sans aperçu : Claude agit
+comme un joueur (commande de chat, clic droit, objet en main).</p>
 <p>Pour une construction, Claude relève le terrain, pose ses questions, montre
 un aperçu en image, le critique, puis construit après votre accord. La
 progression s’affiche dans le chat du jeu.</p>
+<p>Une construction se fait en deux passes, chacune avec ses aperçus et son
+annulation :</p>
+<ol>
+<li><strong>Gros œuvre</strong> : terrassement, fondations, murs, planchers, toits,
+ouvertures.</li>
+<li><strong>Aménagement</strong> : mobilier de chaque pièce, éclairage, décoration, petits
+objets, jardin.</li>
+</ol>
+<p>L’aperçu signale aussi :</p>
+<ul>
+<li>les meubles qui débordent sur un bloc occupé et les objets sans support
+(pommeau de douche sans mur, lampe sans plafond) ;</li>
+<li>un relief trop pentu : un massif réaliste est environ 5 fois plus large que
+haut.</li>
+</ul>
+<p>Claude part de l’objet réel (dimensions, silhouette, matériaux). Le relief
+naturel (montagne, colline, bassin) est généré par bruit fractal plutôt que
+dessiné en formes géométriques.</p>
 
 <div class="sl-heading-wrapper level-h2"><h2 id="limiter-la-consommation">Limiter la consommation</h2><a class="sl-anchor-link" href="#limiter-la-consommation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section intitulée « Limiter la consommation »</span></a></div>
 <ul>
-<li><strong>3 aperçus</strong> au plus par projet : ensuite, Claude présente la meilleure
-version et demande votre avis.</li>
+<li><strong>4 aperçus</strong> au plus par projet : ensuite, Claude présente la meilleure
+version et demande votre avis. Réglage :
+<code dir="auto">darkone.service.luanti-mcp.maxPreviews</code>.</li>
 <li>Une seule critique courte par aperçu, images limitées à 1024 px.</li>
 <li>Pour ces sessions, un effort moyen suffit : commande <code dir="auto">/effort</code> de
 Claude Code.</li>
@@ -196,8 +225,9 @@ l’application Claude du téléphone. Le poste doit rester allumé.</p>
 concernent son personnage.</p>
 
 <div class="sl-heading-wrapper level-h3"><h3 id="une-annulation-est-refusée">Une annulation est refusée</h3><a class="sl-anchor-link" href="#une-annulation-est-refusée"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section intitulée « Une annulation est refusée »</span></a></div>
-<p>Des joueurs ont modifié la zone depuis la construction. Claude demande alors
-s’il faut forcer : leurs changements seraient perdus.</p>
+<p>La zone a changé depuis la construction. Claude indique quels blocs ont
+changé : une pousse devenue arbre est sans gravité, le travail d’un joueur
+serait perdu. Il demande alors s’il faut forcer.</p>
 
 <div class="sl-heading-wrapper level-h3"><h3 id="où-sont-les-données-">Où sont les données ?</h3><a class="sl-anchor-link" href="#où-sont-les-données-"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section intitulée « Où sont les données ? »</span></a></div>
 <p>Dans <code dir="auto">world/claude/</code> : instantanés des constructions, plans, historique,
